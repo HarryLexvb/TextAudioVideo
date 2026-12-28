@@ -1,0 +1,193 @@
+<Window x:Class="TextAudioVideo.Desktop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Synavelo" Width="1180" Height="760" MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Style="{StaticResource Window.Base}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{DynamicResource Brush.Sidebar}">
+            <DockPanel Margin="16,24,16,20">
+                <StackPanel DockPanel.Dock="Top" Margin="4,0,4,28" Orientation="Horizontal">
+                    <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource Brush.Accent}" Margin="0,0,10,0"/>
+                    <TextBlock Text="Synavelo" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource Brush.SidebarText}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Height="1" Background="{DynamicResource Brush.SidebarBorder}" Margin="4,20,4,16"/>
+                    <TextBlock Text="{DynamicResource Engine.SectionLabel}" Style="{StaticResource Text.SectionLabel}" Foreground="{DynamicResource Brush.SidebarTextMuted}" Margin="4,0,4,8"/>
+                    <Grid Margin="4,0,4,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Path Grid.Column="0" Data="{Binding StatusIcon}" Fill="{Binding StatusBrush}" Width="10" Height="10" Stretch="Uniform"
+                              Margin="0,3,8,0" VerticalAlignment="Top"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{Binding StatusBrush}" TextWrapping="Wrap"/>
+                    </Grid>
+                    <Button Click="Output_Click" IsEnabled="{Binding IsReady}" Style="{StaticResource Button.Nav}">
+                        <TextBlock Text="{DynamicResource Engine.OpenOutput}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    </Button>
+                    <Button Command="{Binding FinishCommand}" Style="{StaticResource Button.Nav}">
+                        <TextBlock Text="{DynamicResource Engine.FinishQueue}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    </Button>
+                    <Button Command="{Binding RestartCommand}" Style="{StaticResource Button.Nav}" Margin="0,12,0,0">
+                        <TextBlock Text="{DynamicResource Engine.Restart}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel>
+                    <Button Click="Queue_Click" Style="{StaticResource Button.Nav}"
+                            AutomationProperties.AutomationId="QueueNavigation" AutomationProperties.Name="{DynamicResource Nav.Queue}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource Icon.Queue}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="17" Height="17" Stretch="Uniform" Margin="0,0,12,0"/>
+                            <TextBlock Text="{DynamicResource Nav.Queue}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Click="Manual_Click" IsEnabled="{Binding CanAddJobs}" Style="{StaticResource Button.Nav}"
+                            AutomationProperties.AutomationId="ManualNavigation" AutomationProperties.Name="{DynamicResource Nav.Manual}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource Icon.Document}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="17" Height="17" Stretch="Uniform" Margin="0,0,12,0"/>
+                            <TextBlock Text="{DynamicResource Nav.Manual}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Click="Automated_Click" IsEnabled="{Binding CanAddJobs}" Style="{StaticResource Button.Nav}"
+                            AutomationProperties.Name="{DynamicResource Nav.Automated}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource Icon.Folder}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="17" Height="17" Stretch="Uniform" Margin="0,0,12,0"/>
+                            <TextBlock Text="{DynamicResource Nav.Automated}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Click="Settings_Click" IsEnabled="{Binding IsReady}" Style="{StaticResource Button.Nav}"
+                            AutomationProperties.AutomationId="SettingsNavigation" AutomationProperties.Name="{DynamicResource Nav.Settings}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource Icon.Sliders}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="17" Height="17" Stretch="Uniform" Margin="0,0,12,0"/>
+                            <TextBlock Text="{DynamicResource Nav.Settings}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Content -->
+        <Grid Grid.Column="1" Margin="28,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="150"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Margin="0,0,0,20">
+                <TextBlock Text="{DynamicResource Queue.Title}" Style="{StaticResource Text.Title}"/>
+                <TextBlock Text="{DynamicResource Queue.Subtitle}"
+                           Style="{StaticResource Text.Muted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Margin="0,0,0,4">
+                <WrapPanel>
+                    <Button Click="Automated_Click" IsEnabled="{Binding CanAddJobs}" Style="{StaticResource Button.Primary}"
+                            AutomationProperties.AutomationId="AddFolders" AutomationProperties.Name="{DynamicResource Queue.AddFolders}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource Icon.Folder}" Fill="{DynamicResource Brush.OnAccent}" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0"/>
+                            <TextBlock Text="{DynamicResource Queue.AddFolders}" Foreground="{DynamicResource Brush.OnAccent}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Content="{DynamicResource Queue.Start}" Command="{Binding StartCommand}" AutomationProperties.AutomationId="StartQueue"/>
+                    <Button Content="{DynamicResource Queue.CancelSelected}" Command="{Binding CancelCommand}" AutomationProperties.AutomationId="CancelJob"/>
+                    <Button Content="{DynamicResource Queue.Retry}" Command="{Binding RetryCommand}" AutomationProperties.AutomationId="RetryJob"/>
+                </WrapPanel>
+                <StackPanel Margin="0,6,0,16">
+                    <TextBlock Text="{DynamicResource TextMode.SectionLabel.Automated}" Style="{StaticResource Text.SectionLabel}" Margin="0,0,0,8"/>
+                    <WrapPanel>
+                        <RadioButton x:Name="TextModeOriginal" GroupName="AutomatedTextMode" Content="{DynamicResource TextMode.Original}" IsChecked="True" Margin="0,0,24,6"/>
+                        <RadioButton x:Name="TextModeParagraph" GroupName="AutomatedTextMode" Content="{DynamicResource TextMode.ParagraphBreaks}" Margin="0,0,24,6"/>
+                        <RadioButton x:Name="TextModeAi" GroupName="AutomatedTextMode" Content="{DynamicResource TextMode.Ai}" Margin="0,0,0,6"/>
+                    </WrapPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <Border Grid.Row="2" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}"
+                    BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                <DataGrid x:Name="QueueGrid" Background="Transparent" BorderThickness="0"
+                          ItemsSource="{Binding Jobs}" SelectedItem="{Binding SelectedJob}" SelectionMode="Single"
+                          AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                          EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                          VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                          RowHeight="42" AutomationProperties.AutomationId="JobQueue">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="{DynamicResource Queue.Column.Status}" Width="130">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                        <Ellipse Width="8" Height="8" Fill="{Binding StatusBrush}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{Binding StatusLabel}" Foreground="{Binding StatusBrush}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="{DynamicResource Queue.Column.Source}" Binding="{Binding Folder}" Width="*"/>
+                        <DataGridTemplateColumn Header="{DynamicResource Queue.Column.Progress}" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="8,0" VerticalAlignment="Center">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="38"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ProgressBar Value="{Binding Progress}" Maximum="100" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Progress, StringFormat={}{0}%}" Style="{StaticResource Text.Caption}"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+            <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="360"
+                        Visibility="{Binding EmptyQueueMessageVisibility}">
+                <Border Width="52" Height="52" CornerRadius="26" Background="{DynamicResource Brush.SurfaceAlt}" HorizontalAlignment="Center" Margin="0,0,0,16">
+                    <Path Data="{StaticResource Icon.Folder}" Fill="{DynamicResource Brush.TextMuted}" Width="22" Height="22" Stretch="Uniform"/>
+                </Border>
+                <TextBlock Text="{DynamicResource Queue.Empty.Title}" Style="{StaticResource Text.Subtitle}" HorizontalAlignment="Center" TextAlignment="Center"/>
+                <TextBlock Text="{DynamicResource Queue.Empty.Subtitle}" Style="{StaticResource Text.Muted}"
+                           TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,6,0,18"/>
+                <Button Click="Automated_Click" IsEnabled="{Binding CanAddJobs}" Style="{StaticResource Button.Primary}"
+                        HorizontalAlignment="Center" AutomationProperties.Name="{DynamicResource Queue.AddFolders}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource Icon.Folder}" Fill="{DynamicResource Brush.OnAccent}" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0"/>
+                        <TextBlock Text="{DynamicResource Queue.AddFolders}" Foreground="{DynamicResource Brush.OnAccent}" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Margin="0,14">
+                <TextBlock Text="{Binding Summary}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding SelectedJob.Stage}" Style="{StaticResource Text.Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding SelectedJob.Detail}" Style="{StaticResource Text.Error}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <TextBox Text="{Binding SelectedJob.Output, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                         Padding="0" Margin="0,4,0,0" TextWrapping="Wrap" AutomationProperties.Name="{DynamicResource Accessibility.GeneratedFiles}"/>
+            </StackPanel>
+
+            <Border Grid.Row="4" Background="{DynamicResource Brush.Sidebar}" CornerRadius="10" Padding="16">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Activity.Title}" FontWeight="Bold" Foreground="{DynamicResource Brush.SidebarText}" Margin="0,0,0,10"/>
+                    <ListBox ItemsSource="{Binding Activity}"
+                             Style="{StaticResource ListBox.LogFeed}" ItemContainerStyle="{StaticResource ListBoxItem.LogFeed}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Foreground="{DynamicResource Brush.SidebarTextMuted}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

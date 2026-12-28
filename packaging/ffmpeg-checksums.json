@@ -1,0 +1,11 @@
+{
+  "version": "8.1.1-full_build-www.gyan.dev",
+  "ffmpeg.exe": {
+    "bytes": 227398656,
+    "sha256": "09948D4CDD0650DA6FF5A87577469F2A218DC2615AE379F8F734D24C49DE0F73"
+  },
+  "ffprobe.exe": {
+    "bytes": 227193344,
+    "sha256": "A6618E99BB58869DED3C6F37B53AA1A8D701C3591DBB7B5B317D47369C112BE2"
+  }
+}

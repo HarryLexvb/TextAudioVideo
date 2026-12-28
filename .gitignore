@@ -1,0 +1,46 @@
+# Variables de entorno y secretos — NUNCA subir al repositorio
+.env
+
+# Entorno virtual
+.venv/
+desktop/**/bin/
+desktop/**/obj/
+tests-dotnet/bin/
+tests-dotnet/obj/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+packaging/publish/
+packaging/installer-output/
+packaging/engine-dist/
+packaging/engine-build/
+packaging/releases/
+*.spec
+
+# Cache de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Videos generados
+*.mp4
+
+# Logs de ejecución
+logs/
+*.log
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Archivos de entorno
+.env.*
+!.env.example

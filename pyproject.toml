@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text-audio-video"
+description = "Generador local de videos verticales a partir de imagen, texto y audio"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Harold Alejandro Villanueva Borda" }]
+requires-python = ">=3.11"
+dynamic = ["dependencies", "version"]
+
+[tool.setuptools]
+packages = ["engine", "text_audio_video", "text_audio_video.application", "text_audio_video.domain", "text_audio_video.media", "text_audio_video.infrastructure", "text_audio_video.infrastructure.ffmpeg"]
+package-dir = {"text_audio_video" = "src/text_audio_video"}
+
+[tool.setuptools.dynamic]
+version = {file = ["version.txt"]}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "S"]
+ignore = ["S603", "S607"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105"]
+
+[tool.mypy]
+files = ["src/text_audio_video/domain", "src/text_audio_video/application/scheduler.py", "engine/protocol.py"]
+follow_imports = "silent"
+check_untyped_defs = true

@@ -1,0 +1,194 @@
+<Window x:Class="TextAudioVideo.Desktop.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Settings.Title}" Width="700" Height="900" MinWidth="560" MinHeight="620"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource Window.Base}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <TextBlock Text="{DynamicResource Settings.Title}" Style="{StaticResource Text.Title}" Margin="0,0,0,20"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Settings.Output}" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,14"/>
+                    <TextBlock Text="{DynamicResource Settings.OutputFolder}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <DockPanel Margin="0,0,0,14">
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource Manual.Browse}" Click="Browse_Click" Margin="8,0,0,0"/>
+                        <TextBox x:Name="OutputDirectory" Text="{Binding OutputDirectory, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0" AutomationProperties.Name="{DynamicResource Accessibility.OutputFolderField}"/>
+                    </DockPanel>
+                    <CheckBox Content="{DynamicResource Settings.CpuOnly}" IsChecked="{Binding CpuOnly}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Settings.Font}" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{DynamicResource Settings.FontDescription}"
+                               Style="{StaticResource Text.Muted}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                    <ComboBox x:Name="FontCombo" ItemsSource="{Binding AvailableFonts}" DisplayMemberPath="DisplayName" SelectedValuePath="Id"
+                              SelectedValue="{Binding SelectedFontId, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="FontCombo_SelectionChanged"
+                              HorizontalAlignment="Left" MinWidth="280" AutomationProperties.Name="{DynamicResource Settings.Font}"/>
+                    <StackPanel x:Name="CustomFontPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                        <TextBlock Text="{DynamicResource Settings.CustomFontFile}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Manual.Browse}" Click="BrowseFont_Click" Margin="8,0,0,0"/>
+                            <TextBox x:Name="CustomFontPathBox" Text="{Binding CustomFontPath, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0" AutomationProperties.Name="{DynamicResource Accessibility.CustomFontField}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Settings.Appearance}" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{DynamicResource Settings.AppearanceDescription}"
+                               Style="{StaticResource Text.Muted}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="ThemeSystem" GroupName="Theme" Tag="System" Checked="ThemeOption_Checked" Margin="0,0,28,0"
+                                     AutomationProperties.Name="{DynamicResource Settings.ThemeSystem}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Icon.Monitor}" Fill="{DynamicResource Brush.TextSecondary}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0"/>
+                                <TextBlock Text="{DynamicResource Settings.ThemeSystem}"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="ThemeLight" GroupName="Theme" Tag="Light" Checked="ThemeOption_Checked" Margin="0,0,28,0"
+                                     AutomationProperties.Name="{DynamicResource Settings.ThemeLight}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Icon.Sun}" Fill="{DynamicResource Brush.TextSecondary}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0"/>
+                                <TextBlock Text="{DynamicResource Settings.ThemeLight}"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="ThemeDark" GroupName="Theme" Tag="Dark" Checked="ThemeOption_Checked"
+                                     AutomationProperties.Name="{DynamicResource Settings.ThemeDark}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource Icon.Moon}" Fill="{DynamicResource Brush.TextSecondary}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0"/>
+                                <TextBlock Text="{DynamicResource Settings.ThemeDark}"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                    <Border Height="1" Background="{DynamicResource Brush.Divider}" Margin="0,18,0,18"/>
+                    <TextBlock Text="{DynamicResource Settings.Language}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBlock Text="{DynamicResource Settings.LanguageDescription}"
+                               Style="{StaticResource Text.Muted}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="LanguageSystem" GroupName="Language" Tag="System" Checked="LanguageOption_Checked" Margin="0,0,28,0"
+                                     AutomationProperties.Name="{DynamicResource Settings.LanguageSystem}">
+                            <TextBlock Text="{DynamicResource Settings.LanguageSystem}"/>
+                        </RadioButton>
+                        <RadioButton x:Name="LanguageSpanish" GroupName="Language" Tag="Spanish" Checked="LanguageOption_Checked" Margin="0,0,28,0"
+                                     AutomationProperties.Name="{DynamicResource Settings.LanguageSpanish}">
+                            <TextBlock Text="{DynamicResource Settings.LanguageSpanish}"/>
+                        </RadioButton>
+                        <RadioButton x:Name="LanguageEnglish" GroupName="Language" Tag="English" Checked="LanguageOption_Checked"
+                                     AutomationProperties.Name="{DynamicResource Settings.LanguageEnglish}">
+                            <TextBlock Text="{DynamicResource Settings.LanguageEnglish}"/>
+                        </RadioButton>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Settings.AiServices}" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{DynamicResource Settings.AiServicesDescription}"
+                               Style="{StaticResource Text.Muted}" TextWrapping="Wrap" Margin="0,0,0,18"/>
+
+                    <!-- OpenAI -->
+                    <Border BorderBrush="{DynamicResource Brush.Divider}" BorderThickness="0,0,0,1" Padding="0,0,0,16" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="OpenAI" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{DynamicResource Settings.OpenAiCaption}" Style="{StaticResource Text.Caption}" Margin="0,2,0,6"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{DynamicResource Brush.TextMuted}" Visibility="{Binding OpenAiAddButtonVisibility}"/>
+                                        <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{DynamicResource Brush.Success}" Visibility="{Binding OpenAiDeleteButtonVisibility}"/>
+                                        <TextBlock Text="{DynamicResource Settings.NotConfigured}" Style="{StaticResource Text.Caption}" Visibility="{Binding OpenAiAddButtonVisibility}"/>
+                                        <TextBlock Text="{DynamicResource Settings.Configured}" Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Brush.Success}" Visibility="{Binding OpenAiDeleteButtonVisibility}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="{DynamicResource Settings.AddKey}" Command="{Binding BeginAddOpenAiCommand}" Visibility="{Binding OpenAiAddButtonVisibility}" VerticalAlignment="Top"/>
+                                <Button Grid.Column="1" Content="{DynamicResource Settings.DeleteKey}" Tag="OPENAI_API_KEY,,OpenAI" Click="DeleteSecret_Click" Visibility="{Binding OpenAiDeleteButtonVisibility}" VerticalAlignment="Top"/>
+                            </Grid>
+                            <StackPanel Visibility="{Binding OpenAiAddVisibility}" Margin="0,12,0,0">
+                                <TextBlock Text="{DynamicResource Settings.EnterOpenAiKey}" Style="{StaticResource Text.Caption}" Margin="0,0,0,6"/>
+                                <PasswordBox Tag="OPENAI_API_KEY" PasswordChanged="Secret_Changed" AutomationProperties.Name="{DynamicResource Accessibility.OpenAiKeyField}"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                    <Button Content="{DynamicResource Settings.Cancel}" Command="{Binding CancelAddCommand}"/>
+                                    <Button Content="{DynamicResource Settings.Save}" Command="{Binding SaveOpenAiCommand}" Style="{StaticResource Button.Primary}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Google Gemini -->
+                    <Border BorderBrush="{DynamicResource Brush.Divider}" BorderThickness="0,0,0,1" Padding="0,0,0,16" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Google Gemini" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{DynamicResource Settings.GeminiCaption}" Style="{StaticResource Text.Caption}" Margin="0,2,0,6"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{DynamicResource Brush.TextMuted}" Visibility="{Binding GeminiAddButtonVisibility}"/>
+                                        <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{DynamicResource Brush.Success}" Visibility="{Binding GeminiDeleteButtonVisibility}"/>
+                                        <TextBlock Text="{DynamicResource Settings.NotConfigured}" Style="{StaticResource Text.Caption}" Visibility="{Binding GeminiAddButtonVisibility}"/>
+                                        <TextBlock Text="{DynamicResource Settings.Configured}" Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Brush.Success}" Visibility="{Binding GeminiDeleteButtonVisibility}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="{DynamicResource Settings.AddKey}" Command="{Binding BeginAddGeminiCommand}" Visibility="{Binding GeminiAddButtonVisibility}" VerticalAlignment="Top"/>
+                                <Button Grid.Column="1" Content="{DynamicResource Settings.DeleteKey}" Tag="GEMINI_API_KEY,GEMINI_API_KEY_2,Google Gemini" Click="DeleteSecret_Click" Visibility="{Binding GeminiDeleteButtonVisibility}" VerticalAlignment="Top"/>
+                            </Grid>
+                            <StackPanel Visibility="{Binding GeminiAddVisibility}" Margin="0,12,0,0">
+                                <TextBlock Text="{DynamicResource Settings.EnterGeminiKey}" Style="{StaticResource Text.Caption}" Margin="0,0,0,6"/>
+                                <PasswordBox Tag="GEMINI_API_KEY" PasswordChanged="Secret_Changed" AutomationProperties.Name="{DynamicResource Accessibility.GeminiKeyField}" Margin="0,0,0,10"/>
+                                <TextBlock Text="{DynamicResource Settings.SecondaryKeyOptional}" Style="{StaticResource Text.Caption}" Margin="0,0,0,6"/>
+                                <PasswordBox Tag="GEMINI_API_KEY_2" PasswordChanged="Secret_Changed" AutomationProperties.Name="{DynamicResource Accessibility.GeminiSecondaryKeyField}"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                    <Button Content="{DynamicResource Settings.Cancel}" Command="{Binding CancelAddCommand}"/>
+                                    <Button Content="{DynamicResource Settings.Save}" Command="{Binding SaveGeminiCommand}" Style="{StaticResource Button.Primary}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Groq -->
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Groq" FontWeight="SemiBold"/>
+                                <TextBlock Text="{DynamicResource Settings.GroqCaption}" Style="{StaticResource Text.Caption}" Margin="0,2,0,6"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{DynamicResource Brush.TextMuted}" Visibility="{Binding GroqAddButtonVisibility}"/>
+                                    <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{DynamicResource Brush.Success}" Visibility="{Binding GroqDeleteButtonVisibility}"/>
+                                    <TextBlock Text="{DynamicResource Settings.NotConfigured}" Style="{StaticResource Text.Caption}" Visibility="{Binding GroqAddButtonVisibility}"/>
+                                    <TextBlock Text="{DynamicResource Settings.Configured}" Style="{StaticResource Text.Caption}" Foreground="{DynamicResource Brush.Success}" Visibility="{Binding GroqDeleteButtonVisibility}"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="{DynamicResource Settings.AddKey}" Command="{Binding BeginAddGroqCommand}" Visibility="{Binding GroqAddButtonVisibility}" VerticalAlignment="Top"/>
+                            <Button Grid.Column="1" Content="{DynamicResource Settings.DeleteKey}" Tag="GROQ_API_KEY,,Groq" Click="DeleteSecret_Click" Visibility="{Binding GroqDeleteButtonVisibility}" VerticalAlignment="Top"/>
+                        </Grid>
+                        <StackPanel Visibility="{Binding GroqAddVisibility}" Margin="0,12,0,0">
+                            <TextBlock Text="{DynamicResource Settings.EnterGroqKey}" Style="{StaticResource Text.Caption}" Margin="0,0,0,6"/>
+                            <PasswordBox Tag="GROQ_API_KEY" PasswordChanged="Secret_Changed" AutomationProperties.Name="{DynamicResource Accessibility.GroqKeyField}"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                <Button Content="{DynamicResource Settings.Cancel}" Command="{Binding CancelAddCommand}"/>
+                                <Button Content="{DynamicResource Settings.Save}" Command="{Binding SaveGroqCommand}" Style="{StaticResource Button.Primary}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding Error}" Style="{StaticResource Text.Error}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{DynamicResource Settings.Cancel}" Click="Cancel_Click" IsCancel="True"/>
+                <Button Content="{DynamicResource Settings.Save}" Command="{Binding SaveCommand}" Style="{StaticResource Button.Primary}" IsDefault="True"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

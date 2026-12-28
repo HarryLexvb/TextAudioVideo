@@ -1,0 +1,88 @@
+<Window x:Class="TextAudioVideo.Desktop.Views.ManualWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Manual.Title}" Width="780" Height="740" MinWidth="640" MinHeight="620"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource Window.Base}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <TextBlock Text="{DynamicResource Manual.Title}" Style="{StaticResource Text.Title}"/>
+            <TextBlock Text="{DynamicResource Manual.Subtitle}" Style="{StaticResource Text.Muted}" Margin="0,8,0,20"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Manual.Content}" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,14"/>
+
+                    <TextBlock Text="{DynamicResource Manual.Image}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <DockPanel Margin="0,0,0,14">
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource Manual.Browse}" Tag="image" Click="Browse_Click" Margin="8,0,0,0"/>
+                        <TextBox x:Name="ImagePath" Text="{Binding Image, UpdateSourceTrigger=PropertyChanged}" Margin="0" AutomationProperties.Name="{DynamicResource Accessibility.ImageField}"/>
+                    </DockPanel>
+
+                    <TextBlock Text="{DynamicResource Manual.TextFile}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <DockPanel Margin="0,0,0,14">
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource Manual.Browse}" Tag="text" Click="Browse_Click" Margin="8,0,0,0"/>
+                        <TextBox x:Name="TextPath" Text="{Binding TextPath, UpdateSourceTrigger=PropertyChanged}" Margin="0" AutomationProperties.Name="{DynamicResource Accessibility.TextFileField}"/>
+                    </DockPanel>
+
+                    <TextBlock Text="{DynamicResource Manual.TextDirect}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding TextContent, UpdateSourceTrigger=PropertyChanged}" Height="90" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0" AutomationProperties.Name="{DynamicResource Accessibility.TextContentField}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Manual.AdditionalOptions}" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,14"/>
+
+                    <TextBlock Text="{DynamicResource Manual.AudioOptional}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <DockPanel Margin="0,0,0,14">
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource Manual.Browse}" Tag="audio" Click="Browse_Click" Margin="8,0,0,0"/>
+                        <TextBox x:Name="AudioPath" Text="{Binding Audio, UpdateSourceTrigger=PropertyChanged}" Margin="0" AutomationProperties.Name="{DynamicResource Accessibility.AudioField}"/>
+                    </DockPanel>
+
+                    <TextBlock Text="{DynamicResource Manual.FontOptional}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <DockPanel Margin="0,0,0,14">
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource Manual.Browse}" Tag="font" Click="Browse_Click" Margin="8,0,0,0"/>
+                        <TextBox x:Name="FontPath" Text="{Binding Font, UpdateSourceTrigger=PropertyChanged}" Margin="0" AutomationProperties.Name="{DynamicResource Accessibility.FontField}"/>
+                    </DockPanel>
+
+                    <TextBlock Text="{DynamicResource Manual.OutputName}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding OutputName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" AutomationProperties.Name="{DynamicResource Accessibility.OutputNameField}"/>
+
+                    <CheckBox Content="{DynamicResource Manual.Preview}" IsChecked="{Binding Preview}" Margin="0,0,0,20"/>
+
+                    <TextBlock Text="{DynamicResource TextMode.SectionLabel.Manual}" Style="{StaticResource Text.SectionLabel}" Margin="0,0,0,10"/>
+                    <RadioButton GroupName="ManualTextMode" IsChecked="{Binding IsOriginalMode}" Margin="0,0,0,12"
+                                 AutomationProperties.Name="{DynamicResource TextMode.Original}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource TextMode.Original}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource TextMode.Original.Caption}" Style="{StaticResource Text.Caption}"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="ManualTextMode" IsChecked="{Binding IsParagraphMode}" Margin="0,0,0,12"
+                                 AutomationProperties.Name="{DynamicResource TextMode.ParagraphBreaks}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource TextMode.ParagraphBreaks}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource TextMode.ParagraphBreaks.Caption}" Style="{StaticResource Text.Caption}"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="ManualTextMode" IsChecked="{Binding IsAiMode}"
+                                 AutomationProperties.Name="{DynamicResource TextMode.Ai}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource TextMode.Ai}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource TextMode.Ai.Caption}" Style="{StaticResource Text.Caption}"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding Error}" Style="{StaticResource Text.Error}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{DynamicResource Manual.Close}" Click="Close_Click" IsCancel="True"/>
+                <Button Content="{DynamicResource Manual.Generate}" Command="{Binding SubmitCommand}" Style="{StaticResource Button.Primary}"
+                        IsDefault="True" AutomationProperties.AutomationId="SubmitManual"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

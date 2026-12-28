@@ -1,0 +1,128 @@
+[
+  {
+    "protocol_version": 1,
+    "message_type": "hello",
+    "request_id": "fixture",
+    "job_id": null,
+    "payload": {
+      "engine_version": "0.3.0-alpha.1",
+      "pid": 123
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "ready",
+    "request_id": "fixture",
+    "job_id": null,
+    "payload": {
+      "engine_version": "0.3.0-alpha.1",
+      "capabilities": [
+        "get_state_snapshot"
+      ]
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "job_added",
+    "request_id": "fixture",
+    "job_id": "j1",
+    "payload": {
+      "folder": "fixture",
+      "status": "pending",
+      "progress": 0
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "job_started",
+    "request_id": "fixture",
+    "job_id": "j1",
+    "payload": {}
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "progress",
+    "request_id": "fixture",
+    "job_id": "j1",
+    "payload": {
+      "progress": 42,
+      "stage": "render"
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "job_completed",
+    "request_id": "fixture",
+    "job_id": "j1",
+    "payload": {
+      "outputs": [
+        "video.mp4"
+      ]
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "job_failed",
+    "request_id": "fixture",
+    "job_id": "j1",
+    "payload": {
+      "detail": "Fixture failure"
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "job_cancelled",
+    "request_id": "fixture",
+    "job_id": "j1",
+    "payload": {}
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "state_snapshot",
+    "request_id": "fixture",
+    "job_id": null,
+    "payload": {
+      "jobs": [
+        {
+          "job_id": "j1",
+          "folder": "fixture",
+          "status": "completed",
+          "progress": 100,
+          "outputs": [
+            "video.mp4"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "settings_updated",
+    "request_id": "fixture",
+    "job_id": null,
+    "payload": {
+      "output_dir": "output",
+      "encoder": "cpu",
+      "configured_keys": []
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "backend_error",
+    "request_id": "fixture",
+    "job_id": null,
+    "payload": {
+      "detail": "Invalid input",
+      "code": "validation"
+    }
+  },
+  {
+    "protocol_version": 1,
+    "message_type": "ack",
+    "request_id": "fixture",
+    "job_id": null,
+    "payload": {
+      "action": "shutdown"
+    }
+  }
+]

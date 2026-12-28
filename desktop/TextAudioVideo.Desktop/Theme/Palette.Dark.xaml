@@ -1,0 +1,75 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Surfaces: Background/Surface/SurfaceAlt spaced further apart so cards read as
+         independent surfaces without leaning on the border alone. -->
+    <SolidColorBrush x:Key="Brush.Background" Color="#14181F"/>
+    <SolidColorBrush x:Key="Brush.Surface" Color="#202836"/>
+    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="#29323F"/>
+    <SolidColorBrush x:Key="Brush.CardBackground" Color="#202836"/>
+    <SolidColorBrush x:Key="Brush.Border" Color="#37414F"/>
+    <SolidColorBrush x:Key="Brush.Divider" Color="#2E3745"/>
+
+    <!-- Text -->
+    <SolidColorBrush x:Key="Brush.TextPrimary" Color="#F0F3F9"/>
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="#AEB9CB"/>
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="#8792A6"/>
+    <SolidColorBrush x:Key="Brush.TextDisabled" Color="#7A8496"/>
+
+    <!-- Accent -->
+    <SolidColorBrush x:Key="Brush.Accent" Color="#3B7CF0"/>
+    <SolidColorBrush x:Key="Brush.AccentHover" Color="#588FF2"/>
+    <SolidColorBrush x:Key="Brush.AccentPressed" Color="#2C63D1"/>
+    <SolidColorBrush x:Key="Brush.AccentSubtleBg" Color="#1B2C4D"/>
+    <SolidColorBrush x:Key="Brush.OnAccent" Color="#FFFFFF"/>
+
+    <!-- Sidebar -->
+    <SolidColorBrush x:Key="Brush.Sidebar" Color="#10141C"/>
+    <SolidColorBrush x:Key="Brush.SidebarHover" Color="#171D27"/>
+    <SolidColorBrush x:Key="Brush.SidebarActive" Color="#1E2836"/>
+    <SolidColorBrush x:Key="Brush.SidebarBorder" Color="#232B38"/>
+    <SolidColorBrush x:Key="Brush.SidebarText" Color="#F5F7FB"/>
+    <SolidColorBrush x:Key="Brush.SidebarTextMuted" Color="#93A0B8"/>
+
+    <!-- Inputs -->
+    <SolidColorBrush x:Key="Brush.InputBackground" Color="#1F2530"/>
+    <SolidColorBrush x:Key="Brush.InputBackgroundDisabled" Color="#232933"/>
+    <SolidColorBrush x:Key="Brush.InputBorder" Color="#333E4F"/>
+    <SolidColorBrush x:Key="Brush.InputBorderHover" Color="#45536A"/>
+    <SolidColorBrush x:Key="Brush.InputBorderFocus" Color="#3B7CF0"/>
+
+    <!-- Overlays -->
+    <SolidColorBrush x:Key="Brush.OverlayHover" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.OverlayPressed" Color="#26FFFFFF"/>
+
+    <!-- The sidebar is always dark in both themes, so its hover/pressed wash stays constant -->
+    <SolidColorBrush x:Key="Brush.SidebarOverlayHover" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.SidebarOverlayPressed" Color="#26FFFFFF"/>
+
+    <!-- Engine/status severity as shown on the always-dark sidebar: must stay legible
+         regardless of the active app theme, so these are identical in both palette files.
+         (Connecting reuses Brush.SidebarTextMuted, already the correct neutral tone.) -->
+    <SolidColorBrush x:Key="Brush.SidebarStatus.Ready" Color="#3DD174"/>
+    <SolidColorBrush x:Key="Brush.SidebarStatus.Warning" Color="#F2A93C"/>
+    <SolidColorBrush x:Key="Brush.SidebarStatus.Error" Color="#FF6B6B"/>
+
+    <!-- Feedback -->
+    <SolidColorBrush x:Key="Brush.Success" Color="#3DD174"/>
+    <SolidColorBrush x:Key="Brush.Warning" Color="#F2A93C"/>
+    <SolidColorBrush x:Key="Brush.Danger" Color="#FF6B6B"/>
+    <SolidColorBrush x:Key="Brush.Info" Color="#43C6E0"/>
+
+    <!-- Job status -->
+    <SolidColorBrush x:Key="Brush.Status.Pending" Color="#AEB9CB"/>
+    <SolidColorBrush x:Key="Brush.Status.Running" Color="#3B7CF0"/>
+    <SolidColorBrush x:Key="Brush.Status.Cancelling" Color="#F2A93C"/>
+    <SolidColorBrush x:Key="Brush.Status.Cancelled" Color="#AEB9CB"/>
+    <SolidColorBrush x:Key="Brush.Status.Completed" Color="#3DD174"/>
+    <SolidColorBrush x:Key="Brush.Status.Failed" Color="#FF6B6B"/>
+
+    <!-- Misc -->
+    <SolidColorBrush x:Key="Brush.FocusVisual" Color="#588FF2"/>
+    <SolidColorBrush x:Key="Brush.ScrollThumb" Color="#3A4456"/>
+    <Color x:Key="Color.FocusGlow">#588FF2</Color>
+
+</ResourceDictionary>

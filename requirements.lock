@@ -1,0 +1,12 @@
+# Resolved for Windows x64 / Python 3.12:
+#   uv pip compile requirements.txt --python-version 3.12 --python-platform x86_64-pc-windows-msvc --no-header --no-annotate -o requirements.lock
+# Refresh deliberately; audit before release.
+certifi==2026.11.20
+charset-normalizer==3.5.1
+idna==3.19
+numexpr==2.14.2
+numpy==2.2.6
+pillow==13.0.0
+python-dotenv==1.2.2
+requests==2.34.2
+urllib3==2.8.1

@@ -1,0 +1,185 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Navigation -->
+    <sys:String x:Key="Nav.Queue">Job queue</sys:String>
+    <sys:String x:Key="Nav.Manual">Manual mode</sys:String>
+    <sys:String x:Key="Nav.Automated">Add folders</sys:String>
+    <sys:String x:Key="Nav.Settings">Settings</sys:String>
+
+    <!-- Sidebar engine section -->
+    <sys:String x:Key="Engine.SectionLabel">LOCAL ENGINE</sys:String>
+    <sys:String x:Key="Engine.OpenOutput">Open output</sys:String>
+    <sys:String x:Key="Engine.FinishQueue">Finish queue</sys:String>
+    <sys:String x:Key="Engine.Restart">Restart engine</sys:String>
+
+    <!-- Queue screen -->
+    <sys:String x:Key="Queue.Title">Job queue</sys:String>
+    <sys:String x:Key="Queue.Subtitle">Add folders and process them in order. Select a job to cancel or retry it.</sys:String>
+    <sys:String x:Key="Queue.Start">Start queue</sys:String>
+    <sys:String x:Key="Queue.CancelSelected">Cancel selected</sys:String>
+    <sys:String x:Key="Queue.Retry">Retry</sys:String>
+    <sys:String x:Key="Queue.Column.Status">Status</sys:String>
+    <sys:String x:Key="Queue.Column.Source">Source</sys:String>
+    <sys:String x:Key="Queue.Column.Progress">Progress</sys:String>
+    <sys:String x:Key="Queue.Empty.Title">Your queue is empty</sys:String>
+    <sys:String x:Key="Queue.Empty.Subtitle">Add one or more folders to start generating videos.</sys:String>
+    <sys:String x:Key="Queue.AddFolders">Add folders</sys:String>
+    <sys:String x:Key="Activity.Title">Activity</sys:String>
+
+    <!-- Text processing modes (shared Automated/Manual) -->
+    <sys:String x:Key="TextMode.SectionLabel.Automated">TEXT PROCESSING WHEN ADDING FOLDERS</sys:String>
+    <sys:String x:Key="TextMode.SectionLabel.Manual">TEXT PROCESSING</sys:String>
+    <sys:String x:Key="TextMode.Original">Original text</sys:String>
+    <sys:String x:Key="TextMode.ParagraphBreaks">Format line breaks</sys:String>
+    <sys:String x:Key="TextMode.Ai">Order with AI</sys:String>
+    <sys:String x:Key="TextMode.Original.Caption">Keeps the content unprocessed.</sys:String>
+    <sys:String x:Key="TextMode.ParagraphBreaks.Caption">Converts single line breaks into paragraphs.</sys:String>
+    <sys:String x:Key="TextMode.Ai.Caption">Uses the existing AI processing.</sys:String>
+
+    <!-- Job status labels -->
+    <sys:String x:Key="Status.Pending">Pending</sys:String>
+    <sys:String x:Key="Status.Running">Running</sys:String>
+    <sys:String x:Key="Status.Cancelling">Cancelling</sys:String>
+    <sys:String x:Key="Status.Cancelled">Cancelled</sys:String>
+    <sys:String x:Key="Status.Completed">Completed</sys:String>
+    <sys:String x:Key="Status.Failed">Failed</sys:String>
+    <sys:String x:Key="Status.Connecting">Connecting…</sys:String>
+    <sys:String x:Key="Status.Ready">Ready</sys:String>
+    <sys:String x:Key="Status.Restarting">Restarting…</sys:String>
+    <sys:String x:Key="Status.ErrorFallback">Error</sys:String>
+    <sys:String x:Key="Summary.Format">{0} jobs · {1} completed · {2} failed · {3} cancelled</sys:String>
+
+    <!-- Manual window -->
+    <sys:String x:Key="Manual.Title">Create a video</sys:String>
+    <sys:String x:Key="Manual.Subtitle">Image and text are required. Audio is optional.</sys:String>
+    <sys:String x:Key="Manual.Content">Content</sys:String>
+    <sys:String x:Key="Manual.Image">Image</sys:String>
+    <sys:String x:Key="Manual.Browse">Browse</sys:String>
+    <sys:String x:Key="Manual.TextFile">Text file</sys:String>
+    <sys:String x:Key="Manual.TextDirect">Or type the text here (takes priority over the file)</sys:String>
+    <sys:String x:Key="Manual.AdditionalOptions">Additional options</sys:String>
+    <sys:String x:Key="Manual.AudioOptional">Optional audio (sync uses Whisper)</sys:String>
+    <sys:String x:Key="Manual.FontOptional">Optional font</sys:String>
+    <sys:String x:Key="Manual.OutputName">Video name (saved in the configured output folder)</sys:String>
+    <sys:String x:Key="Manual.Preview">Preview 540 × 960</sys:String>
+    <sys:String x:Key="Manual.Close">Close</sys:String>
+    <sys:String x:Key="Manual.Generate">Generate</sys:String>
+
+    <!-- Settings window -->
+    <sys:String x:Key="Settings.Title">Settings</sys:String>
+    <sys:String x:Key="Settings.Output">Output</sys:String>
+    <sys:String x:Key="Settings.OutputFolder">Folder for generated videos</sys:String>
+    <sys:String x:Key="Settings.CpuOnly">Use CPU only (disable automatic GPU selection)</sys:String>
+    <sys:String x:Key="Settings.Font">Font</sys:String>
+    <sys:String x:Key="Settings.FontDescription">Inter is the default font. You can choose an alternative.</sys:String>
+    <sys:String x:Key="Settings.CustomFontFile">Custom font file (.ttf/.otf)</sys:String>
+    <sys:String x:Key="Settings.CustomFontOption">Custom...</sys:String>
+    <sys:String x:Key="Settings.Appearance">Appearance</sys:String>
+    <sys:String x:Key="Settings.AppearanceDescription">Choose how the app looks. "System" follows Windows' light or dark theme.</sys:String>
+    <sys:String x:Key="Settings.ThemeSystem">System</sys:String>
+    <sys:String x:Key="Settings.ThemeLight">Light</sys:String>
+    <sys:String x:Key="Settings.ThemeDark">Dark</sys:String>
+    <sys:String x:Key="Settings.Language">Language</sys:String>
+    <sys:String x:Key="Settings.LanguageDescription">Choose the app's language. "System" follows Windows' language.</sys:String>
+    <sys:String x:Key="Settings.LanguageSystem">System</sys:String>
+    <sys:String x:Key="Settings.LanguageSpanish">Spanish</sys:String>
+    <sys:String x:Key="Settings.LanguageEnglish">English</sys:String>
+    <sys:String x:Key="Settings.AiServices">AI services</sys:String>
+    <sys:String x:Key="Settings.AiServicesDescription">Keys are encrypted with Windows DPAPI for your user. Once saved they are never shown again; to change one, delete it and add a new one.</sys:String>
+    <sys:String x:Key="Settings.OpenAiCaption">Whisper (audio) and fallback for "Order with AI".</sys:String>
+    <sys:String x:Key="Settings.GeminiCaption">Main provider for "Order with AI".</sys:String>
+    <sys:String x:Key="Settings.GroqCaption">Automatic fallback for "Order with AI" if Gemini does not respond.</sys:String>
+    <sys:String x:Key="Settings.NotConfigured">Not configured</sys:String>
+    <sys:String x:Key="Settings.Configured">Configured</sys:String>
+    <sys:String x:Key="Settings.AddKey">Add key</sys:String>
+    <sys:String x:Key="Settings.DeleteKey">Delete key</sys:String>
+    <sys:String x:Key="Settings.EnterOpenAiKey">Enter your OpenAI API key.</sys:String>
+    <sys:String x:Key="Settings.EnterGeminiKey">Enter your Google Gemini API key.</sys:String>
+    <sys:String x:Key="Settings.SecondaryKeyOptional">Secondary key (optional, fallback)</sys:String>
+    <sys:String x:Key="Settings.EnterGroqKey">Enter your Groq API key.</sys:String>
+    <sys:String x:Key="Settings.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Settings.Save">Save</sys:String>
+
+    <!-- Accessibility (AutomationProperties.Name) -->
+    <sys:String x:Key="Accessibility.GeneratedFiles">Generated files</sys:String>
+    <sys:String x:Key="Accessibility.ImageField">Image</sys:String>
+    <sys:String x:Key="Accessibility.TextFileField">Text file</sys:String>
+    <sys:String x:Key="Accessibility.TextContentField">Video text</sys:String>
+    <sys:String x:Key="Accessibility.AudioField">Optional audio</sys:String>
+    <sys:String x:Key="Accessibility.FontField">Optional font</sys:String>
+    <sys:String x:Key="Accessibility.OutputNameField">Output name</sys:String>
+    <sys:String x:Key="Accessibility.OutputFolderField">Output folder</sys:String>
+    <sys:String x:Key="Accessibility.CustomFontField">Custom font</sys:String>
+    <sys:String x:Key="Accessibility.OpenAiKeyField">OpenAI key</sys:String>
+    <sys:String x:Key="Accessibility.GeminiKeyField">Google Gemini key</sys:String>
+    <sys:String x:Key="Accessibility.GeminiSecondaryKeyField">Google Gemini secondary key</sys:String>
+    <sys:String x:Key="Accessibility.GroqKeyField">Groq key</sys:String>
+
+    <!-- Dialogs -->
+    <sys:String x:Key="Dialogs.UnexpectedError">An unexpected error occurred. The technical detail was logged in the app log.</sys:String>
+    <sys:String x:Key="Dialogs.CloseError">Error closing</sys:String>
+    <sys:String x:Key="Dialogs.OutputFolderError">Output folder</sys:String>
+    <sys:String x:Key="Dialogs.AddFolderError">Could not add the folder</sys:String>
+    <sys:String x:Key="Dialogs.SettingsError">Settings</sys:String>
+    <sys:String x:Key="Dialogs.AddFoldersToQueueTitle">Add folders to the queue</sys:String>
+    <sys:String x:Key="Dialogs.DeleteCredentialConfirmMessage">The credential saved on this computer will be deleted.
+To use {0} again you will need to enter it again.</sys:String>
+    <sys:String x:Key="Dialogs.DeleteCredentialTitle">Delete {0} key</sys:String>
+    <sys:String x:Key="Dialogs.DeleteCredentialError">Could not delete the credential</sys:String>
+    <sys:String x:Key="Dialogs.SelectCustomFontTitle">Select custom font</sys:String>
+
+    <!-- File picker filter category labels -->
+    <sys:String x:Key="FilePicker.Images">Images</sys:String>
+    <sys:String x:Key="FilePicker.Text">Text</sys:String>
+    <sys:String x:Key="FilePicker.Audio">Audio</sys:String>
+    <sys:String x:Key="FilePicker.Fonts">Fonts</sys:String>
+    <sys:String x:Key="FilePicker.FontsParenthetical">Fonts (*.ttf;*.otf)</sys:String>
+
+    <!-- Validation messages (SettingsViewModel) -->
+    <sys:String x:Key="Validation.EnterKeyBeforeSaving">Enter a key before saving.</sys:String>
+    <sys:String x:Key="Validation.KeyTooLong">The entered key is too long.</sys:String>
+    <sys:String x:Key="Validation.SecondaryKeyTooLong">The secondary key is too long.</sys:String>
+
+    <!-- User-facing Engine errors (code -> localized message; see EngineErrorCatalog) -->
+    <sys:String x:Key="Error.AiCredentialRequired">Configure a Google Gemini (or Groq) API key in Settings to use "Order with AI".</sys:String>
+    <sys:String x:Key="Error.OpenAiCredentialRequiredForAudio">Configure an OpenAI API key in Settings to synchronize audio.</sys:String>
+    <sys:String x:Key="Error.ImageNotFound">The image file does not exist.</sys:String>
+    <sys:String x:Key="Error.TextFileNotFound">The text file does not exist.</sys:String>
+    <sys:String x:Key="Error.AudioNotFound">The audio file does not exist.</sys:String>
+    <sys:String x:Key="Error.FontNotFound">The font file does not exist.</sys:String>
+    <sys:String x:Key="Error.ManualImageAndTextRequired">Image and text are required.</sys:String>
+    <sys:String x:Key="Error.AutomatedNoTextFile">No .txt file was found in the folder.</sys:String>
+    <sys:String x:Key="Error.AutomatedMultipleTextFiles">Multiple .txt files were found; exactly one is required.</sys:String>
+    <sys:String x:Key="Error.AutomatedNoImages">No compatible images were found in the folder.</sys:String>
+    <sys:String x:Key="Error.AutomatedEmptyPath">The folder path is empty.</sys:String>
+    <sys:String x:Key="Error.AutomatedFolderNotFound">The specified folder does not exist.</sys:String>
+    <sys:String x:Key="Error.AutomatedFolderAlreadyQueued">That folder is already in the queue; use Retry for failed or cancelled jobs.</sys:String>
+    <sys:String x:Key="Error.AutomatedPartialFailure">{0} video(s) failed; {1} completed successfully.</sys:String>
+    <sys:String x:Key="Error.RenderFailedGeneric">The video could not be completed. Check the technical log (engine.log) for more details.</sys:String>
+    <sys:String x:Key="Error.QueueClosed">The queue is closed; restart the engine to start a new session.</sys:String>
+    <sys:String x:Key="Error.EngineShuttingDown">The engine is shutting down.</sys:String>
+    <sys:String x:Key="Error.SettingsLockedDuringJob">Wait for the active job to finish before changing settings.</sys:String>
+    <sys:String x:Key="Error.AudioFileTooLarge">The audio file exceeds Whisper's 25 MB limit.</sys:String>
+    <sys:String x:Key="Error.FontCustomNotConfigured">No custom font is configured.</sys:String>
+    <sys:String x:Key="Error.FontCustomNotFound">The custom font file does not exist or is not supported.</sys:String>
+    <sys:String x:Key="Error.FontUnknownId">The configured font is not recognized.</sys:String>
+    <sys:String x:Key="Error.FontDefaultMissing">Synavelo's default font ({0}) could not be found. Repair or reinstall the application.</sys:String>
+    <sys:String x:Key="Error.OutputFolderNameUnresolved">Could not determine the output folder name.</sys:String>
+    <sys:String x:Key="Error.OutputFolderOutsideRoot">The computed output folder would fall outside the configured output folder.</sys:String>
+    <sys:String x:Key="Error.OutputNameEmpty">The output name cannot be empty.</sys:String>
+    <sys:String x:Key="Error.OutputNameInvalidCharacters">The output name contains invalid characters.</sys:String>
+    <sys:String x:Key="Error.OutputNameReserved">The output name is reserved by Windows.</sys:String>
+    <sys:String x:Key="Error.SettingsOutputDirRequired">The output folder is required.</sys:String>
+
+    <!-- User-facing Engine errors that never touch Python (C#/BackendProcessClient-native) -->
+    <sys:String x:Key="Error.EngineUnavailable">The engine is unavailable.</sys:String>
+    <sys:String x:Key="Error.EngineNotStarted">The engine could not start.</sys:String>
+    <sys:String x:Key="Error.EngineExited">The engine exited unexpectedly (code {0}). Restart to recover.</sys:String>
+    <sys:String x:Key="Error.EnginePipeClosed">Lost connection to the engine. Restart to recover.</sys:String>
+    <sys:String x:Key="Error.EngineCommunicationFailed">Communication with the engine failed. Restart to recover.</sys:String>
+    <sys:String x:Key="Error.EngineVersionMismatch">The installed engine is not compatible with this app version. Repair or reinstall the application.</sys:String>
+    <sys:String x:Key="Error.EngineExecutableMissing">Could not find the Synavelo engine. Repair or reinstall the application.</sys:String>
+
+</ResourceDictionary>
